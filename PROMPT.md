@@ -17,7 +17,7 @@
 - 系统：<Debian 12 / Ubuntu 22.04 / CentOS 9>
 
 【部署方式】
-使用开源仓库 https://github.com/<用户名>/xray-reality-oneclick 的 install.sh，
+使用开源仓库 https://github.com/1667318175/reality-oneclick 的 install.sh，
 不要自己从零写配置。
 
 【硬性要求】

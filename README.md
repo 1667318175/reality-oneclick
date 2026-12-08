@@ -1,10 +1,10 @@
-# xray-reality-oneclick
+# reality-oneclick
 
 一条命令在任何 Linux VPS 上部署 **VLESS + Reality + XTLS-Vision**。
 **不需要域名、不需要证书**；探测者访问你的端口，看到的是真实第三方网站。
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/<你的用户名>/xray-reality-oneclick/main/install.sh) --port 443
+bash <(curl -fsSL https://raw.githubusercontent.com/1667318175/reality-oneclick/main/install.sh) --port 443
 ```
 
 ---
@@ -34,8 +34,8 @@ bash <(curl -fsSL https://raw.githubusercontent.com/<你的用户名>/xray-reali
 ### 1. 交互式部署
 
 ```bash
-git clone https://github.com/<你的用户名>/xray-reality-oneclick.git
-cd xray-reality-oneclick
+git clone https://github.com/1667318175/reality-oneclick.git
+cd reality-oneclick
 sudo bash install.sh --port 443
 ```
 
@@ -168,36 +168,42 @@ sudo bash install.sh --port 443 --dest www.microsoft.com
 | Debian 12 (bookworm) 干净容器，从零开始 | 安装 → 配置 → **自测 204 通过** → 产出完整 |
 | 容器无 systemd（`--no-service`） | 自测可独立完成（脚本会临时拉起服务再清理） |
 
-## 发布到 GitHub
+## 大陆网络注意事项（重要）
+
+`raw.githubusercontent.com` 在大陆多数网络会被 RST，直接执行一键命令会卡住或报错。
+本机实测：`raw.githubusercontent.com` 与 `cdn.jsdelivr.net` 均不通，`github.com` 通。
 
 ```bash
-cd xray-reality-oneclick
-git init
-git add .
-git commit -m "feat: one-click Xray Reality deployer"
-git branch -M main
+# 方式 1：服务器在海外（推荐，本仓库已实测可用）
+bash <(curl -fsSL https://raw.githubusercontent.com/1667318175/reality-oneclick/main/install.sh) --port 443
 
-# 先在 GitHub 上建一个空仓库（不要勾选 README/LICENSE），然后：
-git remote add origin https://github.com/<你的用户名>/xray-reality-oneclick.git
-git push -u origin main
+# 方式 2：本地有代理，让 curl 走代理
+https_proxy=http://127.0.0.1:7890 bash <(curl -fsSL https://raw.githubusercontent.com/1667318175/reality-oneclick/main/install.sh) --port 443
+
+# 方式 3：git clone（github.com 通常可达），再本地执行
+git clone https://github.com/1667318175/reality-oneclick.git
+sudo bash reality-oneclick/install.sh --port 443
 ```
 
-推上去之后，下面这条就能直接用了（把 `<用户名>` 换掉）：
+## 想要自己的副本
+
+直接 Fork 本仓库即可；或按上面「方式 3」clone 到本地改动。
+提交前请确认 `.gitattributes` 存在，否则 Windows 下的 CRLF 会破坏脚本：
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/<用户名>/xray-reality-oneclick/main/install.sh) --port 443
+git add --renormalize .
 ```
-
-> 建议把 LICENSE 里的 `<your-github-name>` 换成你的名字。
 
 ## 目录结构
 
 ```
 .
+├── .gitattributes  # 强制 LF，防止 Windows 提交破坏脚本
 ├── install.sh      # 一键部署（主脚本）
 ├── check.sh        # 健康检查
 ├── uninstall.sh    # 卸载
 ├── PROMPT.md       # 给 AI 助手用的部署提示词
+├── LICENSE
 └── README.md
 ```
 
